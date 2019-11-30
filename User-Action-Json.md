@@ -16,12 +16,13 @@
 {
   "taxonomy": "canvas",
   "type": "add",
-  "parameters": {}
+  "parameters": {
+    "id": "",
+    "name": ""
+  }
 }
 ```
 * "type": "add" or "delete"
-* "parameters" uuid name
-
 - [ ] Q1 元素图层顺序？那要加图层排序功能
 - [ ] Q2 元素属性？不区分元素是一个矩形还是个path
 - [ ] Q3 type 之前只写了 add delete 这里是否需要 rename？ sort？
@@ -61,9 +62,7 @@
   "taxonomy": "keyframe",
   "type": "add",
   "parameters": {
-    "from": 1000,
-    "to": 3000,
-    "layer": ""
+    "layerId": ""
   }
 }
 ```
