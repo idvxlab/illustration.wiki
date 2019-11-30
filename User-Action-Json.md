@@ -20,9 +20,11 @@
 }
 ```
 * "type": "add" or "delete"
+* "parameters" uuid name
 
-- [ ] Q1 这里是否需要添加元素的信息，例如 id type name 这些如果素材上有的，可以直接带过来，如果素材上没有的话就是默认的一些名字，其实没有什么表意
-- [ ] Q2 type 之前只写了 add delete 这里是否需要 rename
+- [ ] Q1 元素图层顺序？那要加图层排序功能
+- [ ] Q2 元素属性？不区分元素是一个矩形还是个path
+- [ ] Q3 type 之前只写了 add delete 这里是否需要 rename？ sort？
 
 #### 画布比例
 ```JSON
@@ -89,13 +91,77 @@
 ```
 - [ ] Q4 这里可以记录下关键帧起始位置和结束位置的改变，以及编辑补间动画的效果
 
-#### 元素级别其他操作
+### 元素级别其他操作
+- [ ] Q1 是否要和关键帧关联起来
+
+#### 改变填充颜色、描边颜色
 ```JSON
 {
-  "taxonomy": "keyframe",
-  "type": "edit",
+  "taxonomy": "element",
+  "type": "fill_color",
   "parameters": {
-    "type": ""
+    "from": "#f00",
+    "to": "#600",
   }
 }
 ```
+* "type": "fill_color" or "stroke_color"
+
+#### 改变填充透明度、描边透明度
+```JSON
+{
+  "taxonomy": "element",
+  "type": "fill_alpha",
+  "parameters": {
+    "from": "#f00",
+    "to": "#600",
+  }
+}
+```
+* "type": "fill_alpha" or "stroke_alpha"
+
+- [ ] Q2 这里涉及主题色统一改变，parameters 中添加 type 来表示颜色分组情况？
+
+#### 改变坐标位置
+```JSON
+{
+  "taxonomy": "element",
+  "type": "position",
+  "parameters": {
+    "from": [0, 30],
+    "to": [10, 20],
+  }
+}
+```
+- [ ] Q3 元素中心点位置不区分 x y 直接用数组的形式表示 [x, y]
+
+#### 改变宽度高度
+```JSON
+{
+  "taxonomy": "element",
+  "type": "position",
+  "parameters": {
+    "from": [20, 30],
+    "to": [10, 20],
+  }
+}
+```
+- [ ] Q4 这里和坐标位置一样，同样是一起来改变宽度和高度 [width, height]
+
+#### 旋转
+```JSON
+{
+  "taxonomy": "element",
+  "type": "rotation",
+  "parameters": {
+    "float": -10,
+    "origin": [10, 30],
+    "position": [100, 300]
+  }
+}
+```
+* float: +正值表示顺时针；-负值表示逆时针
+* origin: 代表旋转中心点数组里表示 [x, y]
+* position: 表示元素的中心点在画布的位置 [x, y]
+
+- [ ] 改变形状？描边宽度？
